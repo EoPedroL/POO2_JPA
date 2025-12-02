@@ -8,13 +8,13 @@
             Persistence unit for the Jakarta Persistence tutorial of the Hibernate Getting Started Guide
         </description>
 
-        <class>org.poo2_jpa.model.Usuario</class>
+        <class>org.poo2_jpa.model.Despesas</class>
 
         <properties>
             <!-- Database connection settings -->
             <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/db-java" />
             <property name="jakarta.persistence.jdbc.user" value="postgres" />
-            <property name="jakarta.persistence.jdbc.password" value="SENHA-AQUI" />
+            <property name="jakarta.persistence.jdbc.password" value="SENHA-aqui" />
 
             <!-- Automatically export the schema -->
             <property name="jakarta.persistence.schema-generation.database.action" value="create" />
