@@ -1,0 +1,79 @@
+.root, .main-panel {
+    -fx-background-color: #121212 !important;
+}
+
+.header-box {
+    -fx-background-color: #1a1a1a !important;
+}
+
+.card-pane, .vbox {
+    -fx-background-color: #1e1e1e !important;
+    -fx-effect: null !important;
+}
+
+.label, .titulo-secao, .text {
+    -fx-text-fill: #e0e0e0 !important;
+}
+
+.titulo-header {
+    -fx-text-fill: white !important;
+}
+
+.text-field, .combo-box, .date-picker .text-field {
+    -fx-background-color: #333333 !important;
+    -fx-text-fill: white !important;
+    -fx-prompt-text-fill: #888888 !important;
+    -fx-border-color: #555555 !important;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: #333333 !important;
+    -fx-text-fill: white !important;
+}
+
+.date-picker .arrow-button .arrow {
+    -fx-background-color: white !important;
+}
+
+.table-view {
+    -fx-background-color: #1e1e1e !important;
+    -fx-border-color: #333333 !important;
+}
+
+.table-view .column-header-background,
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #2b2b2b !important;
+    -fx-border-color: transparent !important;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white !important;
+    -fx-font-weight: bold !important;
+}
+
+
+.table-row-cell {
+    -fx-background-color: #1e1e1e !important;
+}
+.table-row-cell:odd {
+    -fx-background-color: #252525 !important;
+}
+
+.table-cell {
+    -fx-text-fill: white !important;
+}
+.table-cell .text {
+    -fx-fill: white !important;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #0d47a1 !important;
+}
+.table-row-cell:selected .table-cell .text {
+    -fx-fill: white !important;
+}
+
+#lblTotal {
+    -fx-text-fill: #4CAF50 !important;
+}

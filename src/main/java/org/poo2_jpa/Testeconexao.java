@@ -1,11 +1,10 @@
 package org.poo2_jpa;
 
 import org.poo2_jpa.dao.DespesasDAO;
-import org.poo2_jpa.dao.DespesasDAO;
 import org.poo2_jpa.model.Despesas;
 import java.time.LocalDate;
 
-public class Main {
+public class Testeconexao {
     public static void main(String[] args) {
         DespesasDAO dao = new DespesasDAO();
 

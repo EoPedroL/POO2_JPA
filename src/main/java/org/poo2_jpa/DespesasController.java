@@ -1,17 +1,16 @@
 package org.poo2_jpa;
 
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import org.poo2_jpa.dao.DespesasDAO;
 import org.poo2_jpa.model.Despesas;
 
 import java.time.LocalDate;
-import java.util.List;
 
-public class HelloController {
+public class DespesasController {
 
     @FXML private TableView<Despesas> tabelaDespesas;
     @FXML private TableColumn<Despesas, Integer> colId;
@@ -26,22 +25,21 @@ public class HelloController {
     @FXML private ComboBox<String> cmbCategoria;
     @FXML private DatePicker dtData;
 
+    @FXML private ToggleButton btnTema;
+
     private DespesasDAO dao = new DespesasDAO();
 
     @FXML
     public void initialize() {
-        // 1. Configura as colunas
         colId.setCellValueFactory(new PropertyValueFactory<>("id"));
         colDescricao.setCellValueFactory(new PropertyValueFactory<>("descricao"));
         colValor.setCellValueFactory(new PropertyValueFactory<>("valor"));
         colCategoria.setCellValueFactory(new PropertyValueFactory<>("categoria"));
         colData.setCellValueFactory(new PropertyValueFactory<>("data"));
 
-        // 2. Preenche o ComboBox
         cmbCategoria.setItems(FXCollections.observableArrayList("Alimentação", "Transporte", "Lazer", "Saúde", "Outros"));
         dtData.setValue(LocalDate.now());
 
-        // --- NOVIDADE: Quando clicar na tabela, preenche os campos ---
         tabelaDespesas.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
             if (newSelection != null) {
                 txtDescricao.setText(newSelection.getDescricao());
@@ -52,6 +50,23 @@ public class HelloController {
         });
 
         onCarregarDadosClick();
+    }
+
+    @FXML
+    protected void onAlternarTemaClick() {
+
+        Scene scene = tabelaDespesas.getScene();
+        String cssDark = getClass().getResource("/org/poo2_jpa/dark-theme.css").toExternalForm();
+
+        if (btnTema.isSelected()) {
+            if (!scene.getStylesheets().contains(cssDark)) {
+                scene.getStylesheets().add(cssDark);
+            }
+            btnTema.setText("Modo Claro");
+        } else {
+            scene.getStylesheets().remove(cssDark);
+            btnTema.setText("Modo Escuro");
+        }
     }
 
     @FXML
@@ -71,26 +86,19 @@ public class HelloController {
         }
     }
 
-    // --- NOVO MÉTODO ATUALIZAR ---
     @FXML
     protected void onAtualizarClick() {
         Despesas selecionada = tabelaDespesas.getSelectionModel().getSelectedItem();
-
         if (selecionada != null) {
             try {
-                // Pega os dados novos dos campos e joga no objeto selecionado
                 selecionada.setDescricao(txtDescricao.getText());
                 selecionada.setValor(Double.parseDouble(txtValor.getText().replace(",", ".")));
                 selecionada.setCategoria(cmbCategoria.getValue());
                 selecionada.setData(dtData.getValue());
 
-                // Manda o DAO atualizar no banco
                 dao.atualizar(selecionada);
-
                 limparCampos();
-                onCarregarDadosClick(); // Atualiza a tabela
-                System.out.println("Atualizado com sucesso!");
-
+                onCarregarDadosClick();
             } catch (Exception e) {
                 mostrarAlerta("Erro", "Valor inválido.");
             }
@@ -121,7 +129,7 @@ public class HelloController {
         txtDescricao.clear();
         txtValor.clear();
         dtData.setValue(LocalDate.now());
-        tabelaDespesas.getSelectionModel().clearSelection(); // Tira a seleção azul
+        tabelaDespesas.getSelectionModel().clearSelection();
     }
 
     private void mostrarAlerta(String titulo, String msg) {
